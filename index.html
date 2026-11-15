@@ -3,35 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Princess Ahaligah - Home</title>
+  <title>Princess Ahaligah | Home</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header>
-    <h1>Princess Ahaligah</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="projects.html">Projects/Work</a></li>
-        <li><a href="about.html">About/Contact</a></li>
-      </ul>
-    </nav>
+  <header id="main-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">
+        Princess Ahaligah
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="projects.html">Projects/Work</a></li>
+          <li><a href="about.html">About/Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Welcome to My Portfolio</h2>
-      <p>I am an IT student passionate about technology, web development, and problem solving.</p>
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="card" style="margin-bottom: var(--space-32);">
+      <h1>Welcome to My Portfolio</h1>
+      <p>I am an IT student passionate about technology, accessible web development, and user-centered problem solving.</p>
+      <div>
+        <a href="projects.html" class="btn-primary">Explore My Work</a>
+      </div>
     </section>
 
-    <section>
-      <h3>Featured Highlights</h3>
-      <p>Explore my latest projects and academic coursework using the navigation above.</p>
+    <!-- Featured Work Section (2 Cards per Site Plan) -->
+    <section aria-labelledby="featured-heading">
+      <h2 id="featured-heading">Featured Work</h2>
+      <div class="project-grid">
+        <article class="card">
+          <h3>Accessible Portfolio Website</h3>
+          <p>A multi-page responsive portfolio built with semantic HTML5, CSS Grid, and WCAG AA compliant color contrast.</p>
+          <a href="projects.html" class="btn-primary">View Project Details</a>
+        </article>
+
+        <article class="card">
+          <h3>IT Systems &amp; Network Analysis</h3>
+          <p>Coursework documentation and troubleshooting guides focused on system architecture and workflow optimization.</p>
+          <a href="projects.html" class="btn-primary">View Project Details</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Short About Section (Per Site Plan) -->
+    <section class="card" aria-labelledby="about-preview-heading">
+      <h2 id="about-preview-heading">About Me</h2>
+      <p>Currently pursuing my degree in Information Technology, I focus on building clean, inclusive digital experiences and solving technical challenges.</p>
+      <div>
+        <a href="about.html" class="btn-primary">More About &amp; Contact</a>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Princess Ahaligah. All rights reserved.</p>
+    <div class="container">
+      <p>&copy; 2026 Princess Ahaligah. All rights reserved.</p>
+    </div>
   </footer>
 
 </body>

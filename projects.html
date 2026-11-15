@@ -3,39 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Princess Ahaligah - Projects</title>
+  <title>Princess Ahaligah | Projects</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header>
-    <h1>My Projects & Work</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="projects.html">Projects/Work</a></li>
-        <li><a href="about.html">About/Contact</a></li>
-      </ul>
-    </nav>
+  <header id="main-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">
+        Princess Ahaligah
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html" aria-current="page">Projects/Work</a></li>
+          <li><a href="about.html">About/Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Featured Work</h2>
-      
-      <article>
-        <h3>Project 1: IT History Timeline</h3>
-        <p>A presentation project exploring key technological milestones throughout history.</p>
-      </article>
+  <main class="container">
+    <section aria-labelledby="projects-page-title">
+      <h1 id="projects-page-title">My Projects &amp; Work</h1>
+      <p>Explore a collection of my academic coursework, technical documentation, and accessible web development projects.</p>
 
-      <article>
-        <h3>Project 2: Portfolio Web Page</h3>
-        <p>A multi-page personal website built with semantic HTML structure.</p>
-      </article>
+      <div class="project-grid">
+        <article class="card">
+          <h2>Project 1: IT History Timeline</h2>
+          <p>A presentation project exploring key technological milestones, hardware evolution, and computing breakthroughs throughout history.</p>
+          <a href="about.html" class="btn-primary">Inquire About Project</a>
+        </article>
+
+        <article class="card">
+          <h2>Project 2: Portfolio Web Page</h2>
+          <p>A multi-page personal website built with semantic HTML5 structure, responsive CSS Grid, and WCAG AA accessibility standards.</p>
+          <a href="about.html" class="btn-primary">Inquire About Project</a>
+        </article>
+
+        <article class="card">
+          <h2>Project 3: Accessible Contact Form</h2>
+          <p>A client-side validated contact form demonstrating semantic fieldsets, explicit labels, and live ARIA error announcements.</p>
+          <a href="about.html" class="btn-primary">View Live Form</a>
+        </article>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Princess Ahaligah. All rights reserved.</p>
+    <div class="container">
+      <p>&copy; 2026 Princess Ahaligah. All rights reserved.</p>
+    </div>
   </footer>
 
 </body>

@@ -2,18 +2,19 @@
    1. STYLING & DESIGN SYSTEM
    ========================================================================== */
 
-/* Google Font Import: Playfair Display (Headings) & Inter (Body) */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 
-/* Color Palette & Spacing Variables (8px System) */
 :root {
-  /* Color Palette (Aligned with README site plan) */
-  --color-primary: #0F172A;       /* Deep Navy */
-  --color-secondary: #2DD4BF;     /* Teal Accent */
-  --color-bg: #F8F3E8;            /* Warm Cream Background */
-  --color-surface: #FFFFFF;       /* Card & Container Background */
-  --color-text: #334155;          /* Charcoal Body Text */
-  --color-border: #E2E8F0;        /* Subtle Border Line */
+  /* Color Palette (Aligned with README site plan + WCAG AA Compliant) */
+  --color-primary: #0F172A;         /* Deep Navy (16.16:1 on Cream) */
+  --color-secondary: #2DD4BF;       /* Teal Accent (Use on Deep Navy only: 10.74:1) */
+  --color-secondary-dark: #0F766E;  /* Accessible Teal for Cream/White surfaces (5.05:1) */
+  --color-bg: #F8F3E8;              /* Warm Cream Background */
+  --color-surface: #FFFFFF;         /* Card & Container Background */
+  --color-text: #334155;            /* Charcoal Body Text (9.46:1 on Cream) */
+  --color-border: #CBD5E1;          /* Accessible Subtle Border */
+  --color-error: #B91C1C;           /* Accessible Error Red (5.9:1 on White) */
+  --color-error-bg: #FEF2F2;        /* Subtle Error Field Tint */
 
   /* Typography */
   --font-heading: 'Playfair Display', serif;
@@ -46,6 +47,15 @@ body {
   flex-direction: column;
 }
 
+/* Keyboard Focus Ring (Accessibility) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-secondary-dark);
+  outline-offset: 2px;
+}
+
 /* --- Selector Type 1: Element / Type Selectors --- */
 h1, h2, h3 {
   font-family: var(--font-heading);
@@ -57,14 +67,17 @@ p {
   margin-bottom: var(--space-16);
 }
 
+/* FIXED: Accessible link color (5.05:1 on Warm Cream, 5.58:1 on White) */
 a {
-  color: var(--color-secondary);
-  text-decoration: none;
+  color: var(--color-secondary-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   transition: color 0.2s ease-in-out;
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--color-primary);
 }
 
 footer {
@@ -81,7 +94,7 @@ footer {
   padding: var(--space-24);
   margin-bottom: var(--space-32);
   border-radius: var(--space-8);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
   border: 1px solid var(--color-border);
 }
 
@@ -105,33 +118,125 @@ footer {
   flex-wrap: wrap;
 }
 
+/* FIXED: High-contrast navigation links (16.16:1 ratio) + Gestalt Similarity */
 .nav-links a {
+  color: var(--color-primary);
   font-weight: 600;
   padding: var(--space-8) var(--space-16);
   border-radius: var(--space-8);
   background-color: var(--color-bg);
-}
-
-.nav-links a:hover {
-  background-color: var(--color-primary);
-  color: #ffffff;
   text-decoration: none;
+  border: 1px solid transparent;
 }
 
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  background-color: var(--color-primary);
+  color: var(--color-secondary); /* 10.74:1 contrast */
+  border-color: var(--color-primary);
+}
+
+/* Gestalt: Figure-Ground & Proximity inside cards */
 .card {
   background-color: var(--color-surface);
   padding: var(--space-24);
   border-radius: var(--space-8);
   border: 1px solid var(--color-border);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border-top: 4px solid var(--color-primary);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8); /* Tight proximity for related card items */
 }
 
+/* Gestalt: Similarity for Primary Buttons (10.74:1 contrast) */
+.btn-primary {
+  display: inline-block;
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  font-weight: 600;
+  padding: var(--space-8) var(--space-24);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--space-8);
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: auto;
+  text-align: center;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+}
 
 /* ==========================================================================
-   2. LAYOUT (Flexbox / Grid Multi-Column Section)
+   2. ACCESSIBLE CONTACT FORM
    ========================================================================== */
 
-/* Mobile-First Base (320px): Single-column stacked grid */
+.contact-form {
+  background-color: var(--color-surface);
+  padding: var(--space-24);
+  border-radius: var(--space-8);
+  border: 1px solid var(--color-border);
+  margin-top: var(--space-24);
+}
+
+.contact-form fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--space-8);
+  padding: var(--space-24);
+  margin-bottom: var(--space-24);
+}
+
+.contact-form legend {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-primary);
+  padding: 0 var(--space-8);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-16);
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: var(--space-8);
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: var(--space-8) var(--space-16);
+  border: 2px solid var(--color-text);
+  border-radius: var(--space-8);
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+/* Accessible Error States (Color + Border + Text Alert) */
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.error-message {
+  color: var(--color-error);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: var(--space-8);
+  min-height: 1.25rem;
+}
+
+/* ==========================================================================
+   3. LAYOUT & RESPONSIVENESS
+   ========================================================================== */
+
 .project-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -140,12 +245,6 @@ footer {
   margin-bottom: var(--space-32);
 }
 
-
-/* ==========================================================================
-   3. RESPONSIVENESS & MEDIA QUERIES
-   ========================================================================== */
-
-/* --- Media Query 1: Tablet Breakpoint (768px) --- */
 @media (min-width: 768px) {
   body {
     padding: var(--space-32);
@@ -157,16 +256,14 @@ footer {
     align-items: center;
   }
 
-  /* 2-Column Grid for Tablet */
   .project-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* --- Media Query 2: Desktop Breakpoint (1200px) --- */
 @media (min-width: 1200px) {
   .project-grid {
-    grid-template-columns: repeat(3, 1fr); /* 3-Column Grid for Desktop */
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-32);
   }
 
