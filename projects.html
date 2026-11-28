@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Princess Ahaligah | Projects</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -13,7 +14,19 @@
       <a href="index.html" class="logo" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">
         Princess Ahaligah
       </a>
-      <nav aria-label="Primary Navigation">
+
+      <!-- Keyboard-accessible Mobile Nav Toggle -->
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        ☰ Menu
+      </button>
+
+      <nav id="primary-nav" class="nav-menu" aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="projects.html" aria-current="page">Projects/Work</a></li>

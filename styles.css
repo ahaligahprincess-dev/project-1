@@ -111,15 +111,45 @@ footer {
   gap: var(--space-16);
 }
 
+.nav-toggle {
+  display: inline-block;
+  align-self: flex-start;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+}
+
+.nav-toggle:hover {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+.nav-menu {
+  display: none;
+  width: 100%;
+}
+
+.nav-menu.is-open {
+  display: block;
+}
+
 .nav-links {
   list-style: none;
   display: flex;
+  flex-direction: column;
   gap: var(--space-16);
   flex-wrap: wrap;
 }
 
 /* FIXED: High-contrast navigation links (16.16:1 ratio) + Gestalt Similarity */
 .nav-links a {
+  display: inline-block;
   color: var(--color-primary);
   font-weight: 600;
   padding: var(--space-8) var(--space-16);
@@ -170,7 +200,7 @@ footer {
 }
 
 /* ==========================================================================
-   2. ACCESSIBLE CONTACT FORM
+   2. ACCESSIBLE CONTACT FORM & STATUS FEEDBACK
    ========================================================================== */
 
 .contact-form {
@@ -233,8 +263,31 @@ footer {
   min-height: 1.25rem;
 }
 
+.form-status {
+  margin-top: var(--space-16);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
 /* ==========================================================================
-   3. LAYOUT & RESPONSIVENESS
+   3. GITHUB PROFILE CARD (BONUS API FETCH)
+   ========================================================================== */
+
+.github-card {
+  display: flex;
+  gap: var(--space-16);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.github-card img {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-primary);
+}
+
+/* ==========================================================================
+   4. LAYOUT & RESPONSIVENESS
    ========================================================================== */
 
 .project-grid {
@@ -254,6 +307,19 @@ footer {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-menu {
+    display: block;
+    width: auto;
+  }
+
+  .nav-links {
+    flex-direction: row;
   }
 
   .project-grid {
