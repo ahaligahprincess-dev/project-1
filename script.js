@@ -27,10 +27,21 @@ document.addEventListener("DOMContentLoaded", () => {
   // 2. FORM VALIDATION: Contact Form (for about.html)
   // =========================================================
   const form = document.querySelector("#contact-form");
-  const nameInput = document.querySelector("#name");
+  const nameInput = document.querySelector("#full-name");
   const emailInput = document.querySelector("#email");
   const messageInput = document.querySelector("#message");
   const formStatus = document.querySelector("#form-status");
+
+  const errorIdMap = {
+    "full-name": "name-error",
+    email: "email-error",
+    message: "message-error"
+  };
+
+  function getErrorElement(input) {
+    const mappedId = errorIdMap[input.id] || `${input.id}-error`;
+    return document.querySelector(`#${mappedId}`);
+  }
 
   function setFieldError(input, errorEl, message) {
     if (!input || !errorEl) return;
@@ -47,11 +58,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function validateField(input) {
     const value = input.value.trim();
-    const errorEl = document.querySelector(`#${input.id}-error`);
+    const errorEl = getErrorElement(input);
 
-    if (input.id === "name") {
+    if (input.id === "full-name") {
       if (!value) {
-        setFieldError(input, errorEl, "Please enter your name.");
+        setFieldError(input, errorEl, "Please enter your full name.");
         return false;
       }
       setFieldError(input, errorEl, "");
@@ -116,8 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       form.reset();
       fields.forEach((field) => {
-        const errorEl = document.querySelector(`#${field.id}-error`);
-        setFieldError(field, errorEl, "");
+        setFieldError(field, getErrorElement(field), "");
       });
     });
   }

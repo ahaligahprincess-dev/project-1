@@ -11,9 +11,7 @@
 
   <header id="main-header">
     <div class="container navbar">
-      <a href="index.html" class="logo" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">
-        Princess Ahaligah
-      </a>
+      <a href="index.html" class="logo">Princess Ahaligah</a>
 
       <!-- Keyboard-accessible Mobile Nav Toggle -->
       <button
@@ -23,7 +21,7 @@
         aria-controls="primary-nav"
         aria-label="Toggle navigation menu"
       >
-        ☰ Menu
+        <span aria-hidden="true">☰</span> Menu
       </button>
 
       <nav id="primary-nav" class="nav-menu" aria-label="Primary Navigation">
@@ -38,18 +36,26 @@
 
   <main class="container">
     <!-- About Summary Section -->
-    <section class="card" style="margin-bottom: var(--space-32);" aria-labelledby="about-heading">
+    <section class="card about-summary" aria-labelledby="about-heading">
       <h1 id="about-heading">About Me</h1>
       <p>I am an Information Technology student focused on web development, accessible digital design, and IT systems problem-solving. My goal is to build clean, reliable, and inclusive technology solutions that serve diverse users effectively.</p>
+    </section>
+
+    <!-- Capstone Showcase Walkthrough Summary -->
+    <section class="card walkthrough-summary" aria-labelledby="walkthrough-heading">
+      <h2 id="walkthrough-heading">Capstone Showcase Walkthrough</h2>
+      <p><strong>What my site does:</strong> A multi-page personal portfolio with Home, Projects/Work, and About/Contact pages, responsive layout support, accessible markup, and interactive JavaScript features.</p>
+      <p><strong>Technical challenge solved:</strong> Aligned form field IDs with JavaScript validation, verified responsive spacing from 320px to 1200px, and checked accessibility with WAVE and contrast testing.</p>
+      <p><strong>What I'm proud of:</strong> Combining semantic HTML, keyboard-accessible controls, and clean project structure into a live GitHub Pages site.</p>
     </section>
 
     <!-- Contact Information & Accessible Form Section -->
     <section aria-labelledby="contact-heading">
       <h2 id="contact-heading">Get in Touch</h2>
 
-      <div class="card" style="margin-bottom: var(--space-24);">
+      <div class="card contact-info">
         <h3>Direct Contact Information</h3>
-        <ul style="padding-left: var(--space-24);">
+        <ul class="contact-list">
           <li>Email: <a href="mailto:pahaligah@mycampus.edu">pahaligah@mycampus.edu</a></li>
           <li>LinkedIn: <a href="https://www.linkedin.com/in/princess-ahaligah/">Princess Ahaligah on LinkedIn</a></li>
           <li>GitHub: <a href="https://github.com/ahaligahprincess-dev">ahaligahprincess-dev on GitHub</a></li>
@@ -74,7 +80,7 @@
               aria-required="true"
               aria-describedby="name-error"
             >
-            <span id="name-error" class="error-message" role="alert" aria-live="polite"></span>
+            <span id="name-error" class="error-message" role="alert" aria-live="polite" hidden></span>
           </div>
 
           <div class="form-group">
@@ -87,7 +93,7 @@
               aria-required="true"
               aria-describedby="email-error"
             >
-            <span id="email-error" class="error-message" role="alert" aria-live="polite"></span>
+            <span id="email-error" class="error-message" role="alert" aria-live="polite" hidden></span>
           </div>
         </fieldset>
 
@@ -104,12 +110,12 @@
               aria-required="true"
               aria-describedby="message-error"
             ></textarea>
-            <span id="message-error" class="error-message" role="alert" aria-live="polite"></span>
+            <span id="message-error" class="error-message" role="alert" aria-live="polite" hidden></span>
           </div>
         </fieldset>
 
         <button type="submit" class="btn-primary">Send Message</button>
-        <p id="form-status" role="status" aria-live="polite" style="margin-top: var(--space-16); font-weight: 600; color: var(--color-primary);"></p>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>
